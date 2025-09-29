@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Discord Server</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      overflow: hidden;
+      font-family: 'Orbitron', sans-serif;
+      color: white;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .glass-box {
+      width: 600px;
+      height: auto;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 15px;
+      box-shadow: 0 0 20px #5c5c5c;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      overflow: hidden;
+    }
+
+    .glass-box img {
+      width: 100%;
+      display: block;
+      border-radius: 15px;
+    }
+
+    .footer {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    .footer p,
+    .footer a {
+      font-weight: bold;
+      background: linear-gradient(
+        90deg,
+        red,
+        orange,
+        yellow,
+        green,
+        cyan,
+        blue,
+        violet
+      );
+      background-size: 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: rainbow 2.5s linear infinite;
+    }
+
+    .footer p {
+      font-size: 16px;
+      margin: 5px 0;
+    }
+
+    .footer a {
+      font-size: 30px;
+      text-decoration: none;
+    }
+
+    @keyframes rainbow {
+      0% { background-position: 0% }
+      100% { background-position: 100% }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- خلفية matrix -->
+  <canvas id="matrixCanvas"></canvas>
+
+  <!-- المحتوى الرئيسي -->
+  <div class="content">
+    <div class="glass-box">
+      <img src="https://cdn.discordapp.com/attachments/985224270101770290/1422333420490457148/w.gif?ex=68dc4ab9&is=68daf939&hm=29b6f456513b371d00a99c1508a35d5b9f2bfebb2e32e7457983651855055c36&" alt="Server Image">
+    </div>
+
+  <!-- تشغيل الصوت تلقائياً -->
+  <audio autoplay loop>
+    <source src="1s.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+    <div class="footer">
+      <p>SIZED BY KAYD (:</p>
+      <a href="https://discord.gg/wcbdUjkQKv" target="_blank">Discord.gg/wcbdUjkQKv</a>
+    </div>
+  </div>
+
+  <!-- سكربت الخلفية -->
+<script>
+  const canvas = document.getElementById('matrixCanvas');
+  const ctx = canvas.getContext('2d');
+
+  canvas.height = window.innerHeight;
+  canvas.width = window.innerWidth;
+
+  const letters = "KAYD1";
+  const fontSize = 14;
+  const columns = canvas.width / fontSize;
+  const drops = Array.from({ length: columns }).fill(1);
+
+  function draw() {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "rgba(255, 255, 255, 0.25)"; // <-- أوضح لون للكتابة
+    ctx.font = fontSize + "px monospace";
+
+    for (let i = 0; i < drops.length; i++) {
+      const text = letters.charAt(Math.floor(Math.random() * letters.length));
+      ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+        drops[i] = 5;
+      }
+
+      drops[i]++;
+    }
+  }
+
+  setInterval(draw, 80); // أيضاً أسرع
+</script>
